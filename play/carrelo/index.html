@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Carrelo 2</title>
 <style>
-:root{--bg:#F6F4EE;--panel:#FFFFFF;--cell:#F3EEDF;--cellLine:#E4DCC3;--bCell:#F3EEDF;--bAlt:#E4DCC3;--wall:#7A2E14;--block:#F0A202;--blockHi:#FCBC25;--coalHi:#5A5E69;--accentHi:#FF8A3D;--gold:#F0A202;--coal:#383B43;--red:#D93025;--accent:#FF5A1F;--ink:#2E3037;--mute:#676255;--shadow:0 6px 20px rgba(40,35,20,.08);--disp:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+:root{--bg:#F6F4EE;--panel:#FFFFFF;--cell:#F4F1E6;--cellLine:#E4DCC3;--bCell:#F4F1E6;--bAlt:#E4DCC3;--wall:#7A2E14;--block:#F0A202;--blockHi:#FCBC25;--coalHi:#5A5E69;--accentHi:#FF8A3D;--gold:#F0A202;--coal:#383B43;--red:#A8342F;--accent:#FF5A1F;--ink:#383B43;--mute:#665D4E;--shadow:0 6px 20px rgba(40,35,20,.08);--disp:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
 body.night{--bg:#111214;--panel:#1D1E22;--cell:#2A2B31;--cellLine:#34363D;--ink:#F4F1E6;--mute:#A9A598;--shadow:0 6px 20px rgba(0,0,0,.5)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100%;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:background .3s}
@@ -99,7 +99,7 @@ body.night .gauge{background:#2A2B31;box-shadow:inset 0 0 0 1.5px #3D3F47}body.n
 .c.wall{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2030%2030%27%20preserveAspectRatio%3D%27none%27%3E%3Crect%20width%3D%2730%27%20height%3D%2730%27%20fill%3D%27%232E3038%27/%3E%3Cpath%20d%3D%27M0%2010H30M0%2020H30M15%200V10M7.5%2010V20M22.5%2010V20M15%2020V30%27%20stroke%3D%27%236B6E78%27%20stroke-width%3D%271.3%27%20fill%3D%27none%27/%3E%3C/svg%3E") center/100% 100%;box-shadow:none}
 .c.b.dbl{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2030%2030%27%20preserveAspectRatio%3D%27none%27%3E%3Crect%20width%3D%2730%27%20height%3D%2730%27%20fill%3D%27%23B55B2A%27/%3E%3Cpath%20d%3D%27M0%200L30%200L0%2030Z%27%20fill%3D%27%23D5814F%27/%3E%3C/svg%3E") center/100% 100%;box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -9px 10px -7px rgba(0,0,0,.20),0 1px 2px rgba(70,45,0,.30);display:flex;align-items:center;justify-content:center}
 body{touch-action:manipulation}
-body.hc{--bCell:#F3EEDF;--bAlt:#D5CCB5;--cellLine:#8F8770;--mute:#4A463C}
+body.hc{--bCell:#F4F1E6;--bAlt:#D5CCB5;--cellLine:#8F8770;--mute:#4A463C}
 :where(body.hc) .c{box-shadow:inset 0 2px 3px rgba(60,50,20,.22)}
 body.hc .c.b{box-shadow:inset 0 0 0 1px #383B43,inset 0 -9px 10px -7px rgba(0,0,0,.18)}
 body.hc .pips i:not(.on){box-shadow:inset 0 0 0 1.5px #383B43}
@@ -107,7 +107,7 @@ body.big .tab,body.big .tools button span,body.big .bat,body.big .bat b,body.big
 body.big .infocard,body.big #overText,body.big #status,body.big .sheet p,body.big .sheet li,body.big .ab p,body.big .ab li{font-size:20px}
 body.m2 .c.b.dbl::after{content:'2';color:#FFF;font:800 clamp(15px,4.5vw,24px) var(--disp)}
 .c.p{background:var(--mute);box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -9px 10px -7px rgba(0,0,0,.20),0 1px 2px rgba(70,45,0,.30)}
-.c.okg{background:linear-gradient(180deg,var(--accentHi),var(--accent));box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -9px 10px -7px rgba(0,0,0,.20),0 1px 2px rgba(70,45,0,.30)}
+.c.okg{background:linear-gradient(180deg,var(--accentHi),var(--accent));box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -9px 10px -7px rgba(0,0,0,.20),0 0 0 1.5px #383B43}
 .c.pop{animation:pop .4s ease}
 body{--fig:#383B43;--figHi:#5A5E69}
 body.fc-blue{--fig:#1857D4;--figHi:#4A86F0}
@@ -1365,7 +1365,7 @@ body.night .badge.locked .medal .ic{color:#8A8470}
 :is(body,body.pi,body.pa) #board .tools #backBtn:not(.atBk) span#backVg{display:none !important}  /* vignette vide : ne pas décaler l'icône */
 #board .tools button svg{flex:none}
 </style>
-</head>
+<style id="mw-identite">h2,.sheet h2,.modal h2{font-family:ui-serif,"New York","Iowan Old Style","Palatino Linotype",Palatino,Georgia,Cambria,serif}</style><style id="phone-frame">@media (min-width:600px){html{background:#1b1d22}body{width:min(430px,100vw);max-width:430px;margin:0 auto;min-height:100vh;height:100vh;position:relative;overflow:hidden;transform:translateZ(0);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 30px 80px rgba(0,0,0,.5)}}</style></head>
 <body ontouchstart="">
 
 <!-- ACCUEIL -->
