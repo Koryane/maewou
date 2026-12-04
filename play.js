@@ -10,7 +10,20 @@
     box.hidden = false; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', T.title);
     document.documentElement.classList.add('cx-noscroll');
     box.querySelector('.cx-play-x').addEventListener('click', close); box.querySelector('.cx-play-x').focus();
+    fit();
   }
+  /* petit téléphone : la fenêtre est plus basse que ce que l'appli prévoit (elle masque alors légendes et réserve). On lui donne une hauteur de 690 px et on réduit l'ensemble pour qu'il tienne. */
+  function fit() {
+    var ph = box.querySelector('.cx-play-ph'), f = ph && ph.querySelector('iframe'); if (!f) return;
+    f.style.cssText = '';
+    if (!window.matchMedia('(max-width:520px)').matches) return;
+    var H = ph.clientHeight, W = ph.clientWidth, MIN = 690;
+    if (H >= MIN || H < 300) return;
+    var k = H / MIN;
+    f.style.cssText = 'width:' + Math.ceil(W / k) + 'px;height:' + MIN + 'px;transform:scale(' + k + ');transform-origin:0 0';
+    ph.style.overflow = 'hidden';
+  }
+  window.addEventListener('resize', function () { if (!box.hidden) fit(); });
   function close(go) {
     box.hidden = true; box.innerHTML = ''; document.documentElement.classList.remove('cx-noscroll');
     if (go === true) { var t = document.getElementById('cx-buy') || document.getElementById('sbx-plus'); if (t) { t.scrollIntoView({ behavior: 'smooth', block: 'center' }); var a = t.querySelector('a.badge'); if (a) setTimeout(function () { a.focus({ preventScroll: true }); }, 500); } }

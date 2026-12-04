@@ -1380,7 +1380,7 @@ main.felt{padding-top:8px}
 .dk .bdg.lkb{background:#2a251d;color:#e7c880;padding:0;width:16px;display:flex;align-items:center;justify-content:center}
 .dk .bdg.lkb .lk{width:8px;height:9px;margin:0}
 @media (min-width:700px){.dk{min-height:58px;font-size:12.5px;gap:4px}.dk svg.di{width:24px;height:24px}}
-@media (max-height:500px){.dk{min-height:34px;flex-direction:row;gap:6px}.dk svg.di{width:17px;height:17px}.dk .bdg{top:1px}}
+@media (max-height:500px) and (orientation:landscape){.dk{min-height:34px;flex-direction:row;gap:6px}.dk svg.di{width:17px;height:17px}.dk .bdg{top:1px}}
 @media (max-width:699px){
   .play2{flex-direction:column;gap:6px}
   .play2 .info{gap:5px}
@@ -3190,7 +3190,7 @@ async function playHand(p,k,pi){
   if(h.cards.length<2){S.ui=null;say(tr("msg.turn",{name:p.name}));await give(h.cards);}
   for(;;){
     const v=val(h.cards);
-    if(v.t>21){h.res="Sauté";h.rc="l";render();await nap(SPEED);break;}
+    if(v.t>21){h.res="Sauté";h.rc="l";h.net=-h.bet;render();await nap(SPEED);break;}
     if(AUTO&&h.cards.length>=3&&(AUTO===18?(v.t>=19||(v.t===18&&!v.soft)):v.t>=AUTO)){h.cards[h.cards.length-1].lay=1;break;}if(v.t===21||h.doubled||(h.aces&&h.cards.length>=2&&!(TR.rsa&&h.cards.length===2&&h.cards[0].r===0&&h.cards[1].r===0&&p.hands.length<MAX_HANDS&&p.bank>=h.bet)))break;
     S.msg=tr("msg.turn",{name:p.name});
     const two=h.cards.length===2;
@@ -3205,7 +3205,7 @@ async function playHand(p,k,pi){
     p.log.push({n:shoe.round,label:adv.label,cards:cardsHTML(h.cards)+" contre "+cardsHTML(S.dealer),played:ACT[a],book:ACT[adv.act],ok:a===adv.act,lost:evLoss(info,a)});
     if(p.rec)p.rec.steps.push({cards:snap,up:{r:S.dealer[0].r,s:S.dealer[0].s},k,multi:p.hands.length>1,played:a,book:adv.act,ev:info.ev,bust:info.bust});
     if(a==="stand")break;
-    if(a==="surrender"&&canR){h.surr=true;h.res="Abandon";h.rc="l";render();await nap(SPEED);break;}
+    if(a==="surrender"&&canR){h.surr=true;h.res="Abandon";h.rc="l";h.net=-h.bet/2;render();await nap(SPEED);break;}
     if(a==="hit"&&canH)await give(h.cards);
     else if(a==="hit")continue;
     else if(a==="double"&&canD){p.bank-=h.bet;h.bet*=2;h.doubled=true;await give(h.cards);h.cards[h.cards.length-1].lay=1;}

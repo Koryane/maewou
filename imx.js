@@ -317,6 +317,6 @@
   var nav = document.querySelector(".imx-tabbar"), dev = document.querySelector(".imx-device");
   if (!nav || !dev || !("IntersectionObserver" in window)) return;
   new IntersectionObserver(function (es) {
-    nav.classList.toggle("imx-tb-off", es[0].isIntersecting && window.innerWidth < 780);
+    nav.classList.toggle("imx-tb-off", es[0].isIntersecting && window.innerWidth < 700);
   }, { threshold: 0.35 }).observe(dev);
 })();
