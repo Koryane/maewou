@@ -2514,3 +2514,19 @@ footer .wrap::before {content:"";position:absolute;top:0;left:22px;right:22px;he
   .nx-hero-grid{grid-template-columns:minmax(0,1fr) 250px;column-gap:24px}
   .nx .nx-game{max-width:250px}
 }
+/* NUVELO : mini-ciel à gauche, texte et bouton Jouer à droite (alterne avec le bloc suivant, texte à gauche) */
+@media (min-width:600px) and (max-width:1099px){
+  .nx-hero-grid{grid-template-columns:340px minmax(0,1fr);grid-template-rows:auto auto 1fr;grid-template-areas:"g t" "g c" "g .";column-gap:44px;row-gap:22px}
+  .nx .nx-game{max-width:340px;justify-self:start}
+  .nx-hero .nx-lede{padding-top:56px;font-size:19px;max-width:30ch}
+}
+@media (min-width:600px) and (max-width:759px){
+  .nx-hero-grid{grid-template-columns:280px minmax(0,1fr);column-gap:28px}
+  .nx .nx-game{max-width:280px}
+  .nx-hero .nx-lede{padding-top:30px;font-size:17px}
+}
+@media (min-width:1100px){
+  .nx-hero-grid{grid-template-columns:360px minmax(0,1fr);grid-template-rows:auto auto 1fr;grid-template-areas:"g t" "g c" "g .";column-gap:96px;row-gap:26px}
+  .nx .nx-game{max-width:360px;justify-self:start}
+  .nx-hero .nx-lede{padding-top:24px;font-size:21px;max-width:28ch}
+}
