@@ -2492,3 +2492,25 @@ footer .wrap::before {content:"";position:absolute;top:0;left:22px;right:22px;he
 }
 @media (prefers-reduced-motion:reduce){.nx-board *{transition:none!important}}
 
+/* NUVELO : en-tête condensé (tablette et ordinateur) — texte et bouton Jouer à gauche, mini-ciel plus petit à droite */
+@media (min-width:600px) and (max-width:1099px){
+  .nx-hero-grid{grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto 1fr;grid-template-areas:"t g" "c g";column-gap:40px;row-gap:22px;justify-items:start;text-align:left;align-items:start;margin-top:22px}
+  .nx-hero .nx-lede{max-width:36ch;margin:0;font-size:18px}
+  .nx-hero .nx-cta{justify-content:flex-start;align-self:start}
+  .nx .nx-game{max-width:300px;justify-self:end}
+  .nx-hero .nx-turn{text-align:left}
+}
+@media (min-width:1100px){
+  .nx-hero-grid{grid-template-columns:minmax(0,1fr) 310px;grid-template-rows:auto 1fr;grid-template-areas:"t g" "c g";column-gap:80px;row-gap:26px;margin-top:28px;align-items:start}
+  .nx-hero .nx-lede{margin:0}
+  .nx .nx-game{max-width:310px}
+}
+@media (min-width:1100px){
+  .nx-land{margin-bottom:-40px}
+  .nx-hero-grid{margin-top:16px}
+}
+.nx-hero .cx-stores{flex-wrap:wrap;min-width:0}
+@media (min-width:600px) and (max-width:759px){
+  .nx-hero-grid{grid-template-columns:minmax(0,1fr) 250px;column-gap:24px}
+  .nx .nx-game{max-width:250px}
+}
