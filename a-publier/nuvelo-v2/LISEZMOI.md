@@ -289,7 +289,7 @@ Les 40 mondes (FR / EN), pour la page si besoin [textes.js `at`] :
 
 ## 10. Contenu du dossier
 - `LISEZMOI.md` (ce fichier), `CHANGEMENTS.md` (ce qui est périmé sur le site).
-- `captures/` : 72 PNG, `<langue>_<appareil>_<écran>.png` ; téléphone = 440 × 956 points (image 880 × 1912),
+- `captures/` : 72 WebP, `<langue>_<appareil>_<écran>.webp` ; téléphone = 440 × 956 points (image 880 × 1912),
   tablette = 720 × 960 points (image 1440 × 1920) ; mode clair, sans cadre, état Nuvelo Plus avec quelques ciels
   réussis (la fenêtre Nuvelo Plus chez un joueur gratuit). Écrans : accueil ; royaume_brumes_chaudes,
   royaume_jardin_des_rosees (page Royaumes) ; monde_marches_aube_fumante (les 10 marches d'un monde) ;
@@ -301,11 +301,13 @@ Les 40 mondes (FR / EN), pour la page si besoin [textes.js `at`] :
   et sombre), nuvelo_icone (icône de l'app, arrondie, sombre, carrée pour les boutiques) : SVG + PNG 512 et 1024.
   Note : l'icône de l'app est encore le nuage de l'avant-refonte (sans Maji) : à confirmer si elle doit changer.
 - `visuels/maji/` : maji (illustration), maji_vignette (trait du logo), maji_repere_plateau ; `expressions/` (7),
-  `etats/` (brume, flocon, glace, lumière), `accessoires/` (40, un par monde : maji_royaumeR_mondeM) en SVG + PNG 512
-  transparents ; maji_accessoires_planche.png (les 40).
-- `visuels/royaumes/` : paysage_N_<royaume>.png (en-tête de la page Royaumes, 1328 × 930, Maji avec l'accessoire du
-  monde 1) et medaillon_N_<royaume>.png (528 × 528, transparent).
-- `visuels/partage/` : nuvelo_partage_fr_1200x630.png, nuvelo_partage_en_1200x630.png (+ versions ×2).
+  `etats/` (brume, flocon, glace, lumière), `accessoires/` (40, un par monde : maji_royaumeR_mondeM) en SVG + WebP 512
+  transparents ; maji_accessoires_planche.webp (les 40).
+- `visuels/royaumes/` : paysage_N_<royaume>.webp (en-tête de la page Royaumes, 1328 × 930, Maji avec l'accessoire du
+  monde 1) et medaillon_N_<royaume>.webp (528 × 528, transparent).
+- `visuels/partage/` : nuvelo_partage_fr_1200x630.jpg, nuvelo_partage_en_1200x630.jpg (+ versions ×2).
+- Poids : captures, Maji et royaumes en WebP, image de partage en JPEG, logo et icône en PNG (exigé par les
+  boutiques) ; `outils/alleger.py` refait la conversion après les scripts de génération (13 Mo au lieu d'environ 93 Mo).
 - `demos/` : nuvelo-demo-fr.html, nuvelo-demo-en.html (≈ 1,7 Mo chacune, un seul fichier, hors ligne).
 - `mini_ciels/mini_ciels.json` : 5 ciels 5 × 5 prouvés, un par royaume ; `sons/sons.json` : les sons du jeu.
 - `outils/` : les scripts qui ont tout produit (rejouables).
