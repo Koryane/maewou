@@ -1,0 +1,33 @@
+{
+ "_source": "Nuvelo, src/js/effets.js (fonctions tone, noise, sfx*) et appels dans src/js/plateau.js, prise_en_main.js, demarrage.js ; état du 15/12/2026",
+ "_moteur": {
+  "contexte": "Web Audio : un seul AudioContext, créé ou repris au premier toucher (exigence d'iOS) ; aucun son si le réglage Sons est coupé.",
+  "ton": {
+   "noeuds": "OscillatorNode -> GainNode -> destination",
+   "typeOnde": "sine (type par défaut de l'oscillateur, jamais changé)",
+   "enveloppe": "gain 0.0001 à t0 ; montée exponentielle jusqu'à v en 0.02 s ; descente exponentielle jusqu'à 0.0001 à t0 + d ; arrêt de l'oscillateur à t0 + d + 0.03 s",
+   "parametres": "tone(f, d, v, delay) : fréquence f (Hz), durée d (s), gain crête v, départ retardé de delay (s)"
+  },
+  "bruit": {
+   "noeuds": "AudioBufferSource (mono) -> BiquadFilter lowpass -> GainNode -> destination",
+   "tampon": "durée d ; échantillon i sur n : (Math.random() * 2 - 1) * sin(PI * i / n) * 0.6 (bruit blanc sous une arche de sinus : fondu d'entrée et de sortie)",
+   "filtre": "type lowpass, fréquence de coupure fc (Q par défaut du navigateur, 1)",
+   "gain": "constant v",
+   "parametres": "noise(d, v, fc)"
+  }
+ },
+ "sons": [
+  {"nom": "souffle", "quand": "chaque souffle qui déplace quelque chose (plateau.js, blow)", "bruit": {"d": 0.28, "v": 0.18, "fc": 900}},
+  {"nom": "refus", "quand": "souffle qui ne déplace rien (les pièces butent et reviennent)", "bruit": {"d": 0.09, "v": 0.12, "fc": 300}},
+  {"nom": "se rejoindre", "quand": "des pièces se rejoignent à l'arrêt ; joué 100 ms après le début de l'animation de jonction",
+   "tons": [{"f": 660, "d": 0.22, "v": 0.06, "delay": 0}, {"f": 990, "d": 0.3, "v": 0.035, "delay": 0.04}]},
+  {"nom": "retour", "quand": "« Revenir » au dernier moment où la forme était possible (appui long sur annuler, bouton Revenir) ; l'annulation simple est muette", "tons": [{"f": 523, "d": 0.18, "v": 0.04, "delay": 0}]},
+  {"nom": "réussite", "quand": "ciel réussi au-dessus de la référence (Do Mi Sol)",
+   "tons": [{"f": 523, "d": 0.4, "v": 0.05, "delay": 0}, {"f": 659, "d": 0.4, "v": 0.05, "delay": 0.1}, {"f": 784, "d": 0.4, "v": 0.05, "delay": 0.2}]},
+  {"nom": "réussite à la référence", "quand": "ciel réussi à la référence, et fin de la prise en main (Do Mi Sol Do Mi)",
+   "tons": [{"f": 523, "d": 0.4, "v": 0.05, "delay": 0}, {"f": 659, "d": 0.4, "v": 0.05, "delay": 0.1}, {"f": 784, "d": 0.4, "v": 0.05, "delay": 0.2}, {"f": 1047, "d": 0.4, "v": 0.05, "delay": 0.3}, {"f": 1319, "d": 0.4, "v": 0.05, "delay": 0.4}]},
+  {"nom": "réglage Sons activé", "quand": "Réglages, on rallume les sons (son témoin)", "tons": [{"f": 880, "d": 0.08, "v": 0.05, "delay": 0}]}
+ ],
+ "_vibrations": "En plus du son (Android, ou retour haptique de l'app native) : souffle refusé [8] ms, jonction [14] ms, réussite [20, 40, 20] ms (navigator.vibrate). Réglage Vibrations.",
+ "_reference_js": "function tone(ctx,f,d,v,delay=0){const t0=ctx.currentTime+delay,o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(v,t0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+d);o.connect(g);g.connect(ctx.destination);o.start(t0);o.stop(t0+d+0.03)} function noise(ctx,d,v,fc){const n=Math.floor(ctx.sampleRate*d),b=ctx.createBuffer(1,n,ctx.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/n)*0.6;const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();f.type='lowpass';f.frequency.value=fc;g.gain.value=v;s.buffer=b;s.connect(f);f.connect(g);g.connect(ctx.destination);s.start()}"
+}

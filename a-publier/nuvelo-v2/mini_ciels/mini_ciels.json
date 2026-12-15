@@ -1,0 +1,629 @@
+{
+ "_lisezmoi": {
+  "fr": "Plateau 5 × 5. Une case = indice ligne × 5 + colonne, (0, 0) en haut à gauche ; les mêmes cases sont aussi données en [x, y]. Souffles : H haut, D droite, B bas, G gauche. reference = plus petit nombre de souffles, prouvé par le parcours complet de toutes les positions avec le moteur du jeu (src/engine*.js) ; solution = une solution de cette longueur, rejouée coup par coup. sansLaRegle = référence du même ciel joué avec la seule règle des Brumes Chaudes (-1 : impossible) : la règle du royaume sert vraiment. Glissade commune aux cinq : à chaque souffle, toutes les pièces mobiles avancent ensemble jusqu’au bord, un obstacle ou une pièce arrêtée ; à l’arrêt, celles qui se touchent par un côté se rejoignent pour toujours.",
+  "en": "Board 5 × 5. Cell = row × 5 + column, (0, 0) top left; the same cells are also given as [x, y]. Gusts: H up, D right, B down, G left (French letters, as in the game). reference = fewest gusts, proven by exploring every position with the game engine; solution = one solution of that length, replayed move by move. sansLaRegle = reference of the same sky played with the Warm Mists rule only (-1: impossible)."
+ },
+ "brumes": {
+  "royaumeCle": "nuee",
+  "nom": {
+   "fr": "Brumes Chaudes",
+   "en": "Warm Mists"
+  },
+  "regle": {
+   "fr": "Quand les nuages s’arrêtent, ceux qui se touchent se rejoignent et ne se quittent plus.",
+   "en": "When the clouds stop, the ones that touch join together and never part."
+  },
+  "pieces": {
+   "fr": "nuages",
+   "en": "clouds"
+  },
+  "obstacles": {
+   "fr": "pics",
+   "en": "peaks"
+  },
+  "n": 5,
+  "obstaclesCases": [
+   8,
+   12,
+   24
+  ],
+  "piecesMobiles": [
+   3,
+   6,
+   5
+  ],
+  "cibles": [
+   18,
+   23
+  ],
+  "xy": {
+   "obstaclesCases": [
+    [
+     3,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "piecesMobiles": [
+    [
+     3,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "cibles": [
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ]
+   ]
+  },
+  "reference": 5,
+  "solution": "DBGBD",
+  "solutionsMinimales": 1,
+  "sansLaRegle": null,
+  "etatsExplores": 35,
+  "evenementsParSouffle": [
+   {
+    "welds": 0,
+    "absorbed": 0,
+    "frozen": 0,
+    "drift": 0,
+    "bloom": 0
+   },
+   {
+    "welds": 0,
+    "absorbed": 0,
+    "frozen": 0,
+    "drift": 0,
+    "bloom": 0
+   },
+   {
+    "welds": 0,
+    "absorbed": 0,
+    "frozen": 0,
+    "drift": 0,
+    "bloom": 0
+   },
+   {
+    "welds": 1,
+    "absorbed": 0,
+    "frozen": 0,
+    "drift": 0,
+    "bloom": 0
+   },
+   {
+    "welds": 0,
+    "absorbed": 0,
+    "frozen": 0,
+    "drift": 0,
+    "bloom": 0
+   }
+  ],
+  "but": {
+   "fr": "Couvrir toute la forme sable (une pièce peut déborder).",
+   "en": "Cover the whole sand shape (a piece may spill over)."
+  }
+ },
+ "nuees": {
+  "royaumeCle": "averse",
+  "nom": {
+   "fr": "Nuées",
+   "en": "Clouds"
+  },
+  "regle": {
+   "fr": "Un nuage emporte la perle qu’il touche.",
+   "en": "A cloud carries off the bead it touches."
+  },
+  "pieces": {
+   "fr": "nuages",
+   "en": "clouds"
+  },
+  "obstacles": {
+   "fr": "feuilles portées par le vent",
+   "en": "windblown leaves"
+  },
+  "n": 5,
+  "obstaclesCases": [
+   2,
+   4
+  ],
+  "piecesMobiles": [
+   23
+  ],
+  "cibles": [
+   15,
+   16
+  ],
+  "perles": [
+   1,
+   11
+  ],
+  "xy": {
+   "obstaclesCases": [
+    [
+     2,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "piecesMobiles": [
+    [
+     3,
+     4
+    ]
+   ],
+   "cibles": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "perles": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  "reference": 4,
+  "solution": "GHBB",
+  "solutionsMinimales": 1,
+  "sansLaRegle": -1,
+  "etatsExplores": 12,
+  "evenementsParSouffle": [
+   {
+    "welds": 0,
+    "absorbed": 0,
+    "frozen": 0,
+    "drift": 0,
+    "bloom": 0
+   },
+   {
+    "welds": 0,
+    "absorbed": 1,
+    "frozen": 0,
+    "drift": 0,
+    "bloom": 0
+   },
+   {
+    "welds": 0,
+    "absorbed": 1,
+    "frozen": 0,
+    "drift": 0,
+    "bloom": 0
+   },
+   {
+    "welds": 0,
+    "absorbed": 0,
+    "frozen": 0,
+    "drift": 0,
+    "bloom": 0
+   }
+  ],
+  "but": {
+   "fr": "Couvrir toute la forme sable (une pièce peut déborder).",
+   "en": "Cover the whole sand shape (a piece may spill over)."
+  }
+ },
+ "cimes": {
+  "royaumeCle": "onde",
+  "nom": {
+   "fr": "Cimes Blanches",
+   "en": "White Peaks"
+  },
+  "regle": {
+   "fr": "Ce qui s’arrête contre la glace y gèle.",
+   "en": "What stops against the ice freezes there."
+  },
+  "pieces": {
+   "fr": "plaques de glace",
+   "en": "ice floes"
+  },
+  "obstacles": {
+   "fr": "rochers",
+   "en": "rocks"
+  },
+  "n": 5,
+  "obstaclesCases": [
+   8
+  ],
+  "piecesMobiles": [
+   11,
+   1,
+   7
+  ],
+  "cibles": [
+   14,
+   9
+  ],
+  "glace": [
+   24,
+   18
+  ],
+  "xy": {
+   "obstaclesCases": [
+    [
+     3,
+     1
+    ]
+   ],
+   "piecesMobiles": [
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "cibles": [
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "glace": [
+    [
+     4,
+     4
+    ],
+    [
+     3,
+     3
+    ]
+   ]
+  },
+  "reference": 5,
+  "solution": "DBHDB",
+  "solutionsMinimales": 1,
+  "sansLaRegle": -1,
+  "etatsExplores": 26,
+  "evenementsParSouffle": [
+   {
+    "welds": 0,
+    "absorbed": 0,
+    "frozen": 0,
+    "drift": 0,
+    "bloom": 0
+   },
+   {
+    "welds": 1,
+    "absorbed": 0,
+    "frozen": 1,
+    "drift": 0,
+    "bloom": 0
+   },
+   {
+    "welds": 0,
+    "absorbed": 0,
+    "frozen": 0,
+    "drift": 0,
+    "bloom": 0
+   },
+   {
+    "welds": 0,
+    "absorbed": 0,
+    "frozen": 0,
+    "drift": 0,
+    "bloom": 0
+   },
+   {
+    "welds": 0,
+    "absorbed": 0,
+    "frozen": 1,
+    "drift": 0,
+    "bloom": 0
+   }
+  ],
+  "but": {
+   "fr": "Couvrir toute la forme sable (une pièce peut déborder).",
+   "en": "Cover the whole sand shape (a piece may spill over)."
+  }
+ },
+ "veines": {
+  "royaumeCle": "givre",
+  "nom": {
+   "fr": "Veines du Monde",
+   "en": "Veins of the World"
+  },
+  "regle": {
+   "fr": "Ce qui s’arrête dans le courant file jusqu’au bout.",
+   "en": "Whatever stops in the current rides it to the end."
+  },
+  "pieces": {
+   "fr": "flots",
+   "en": "ripples"
+  },
+  "obstacles": {
+   "fr": "rochers",
+   "en": "rocks"
+  },
+  "n": 5,
+  "obstaclesCases": [
+   6,
+   14
+  ],
+  "piecesMobiles": [
+   0,
+   17,
+   19
+  ],
+  "cibles": [
+   9,
+   4
+  ],
+  "courant": [
+   {
+    "case": 5,
+    "sens": "H"
+   },
+   {
+    "case": 10,
+    "sens": "H"
+   },
+   {
+    "case": 15,
+    "sens": "H"
+   },
+   {
+    "case": 20,
+    "sens": "H"
+   }
+  ],
+  "xy": {
+   "obstaclesCases": [
+    [
+     1,
+     1
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "piecesMobiles": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "cibles": [
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "courant": [
+    [
+     0,
+     1,
+     "H"
+    ],
+    [
+     0,
+     2,
+     "H"
+    ],
+    [
+     0,
+     3,
+     "H"
+    ],
+    [
+     0,
+     4,
+     "H"
+    ]
+   ]
+  },
+  "reference": 5,
+  "solution": "HDBGD",
+  "solutionsMinimales": 1,
+  "sansLaRegle": -1,
+  "etatsExplores": 33,
+  "evenementsParSouffle": [
+   {
+    "welds": 0,
+    "absorbed": 0,
+    "frozen": 0,
+    "drift": 0,
+    "bloom": 0
+   },
+   {
+    "welds": 1,
+    "absorbed": 0,
+    "frozen": 0,
+    "drift": 0,
+    "bloom": 0
+   },
+   {
+    "welds": 0,
+    "absorbed": 0,
+    "frozen": 0,
+    "drift": 0,
+    "bloom": 0
+   },
+   {
+    "welds": 0,
+    "absorbed": 0,
+    "frozen": 0,
+    "drift": 4,
+    "bloom": 0
+   },
+   {
+    "welds": 1,
+    "absorbed": 0,
+    "frozen": 0,
+    "drift": 0,
+    "bloom": 0
+   }
+  ],
+  "but": {
+   "fr": "Couvrir toute la forme sable (une pièce peut déborder).",
+   "en": "Cover the whole sand shape (a piece may spill over)."
+  }
+ },
+ "jardin": {
+  "royaumeCle": "rosee",
+  "nom": {
+   "fr": "Jardin des Rosées",
+   "en": "Garden of Dew"
+  },
+  "regle": {
+   "fr": "Mouille chaque bourgeon : dès que l’eau s’y pose, il fleurit, et il reste en fleur.",
+   "en": "Water every bud: as soon as water rests on it, it blooms, and it stays in bloom."
+  },
+  "pieces": {
+   "fr": "filets d’eau",
+   "en": "trickles"
+  },
+  "obstacles": {
+   "fr": "objets du jardin",
+   "en": "garden objects"
+  },
+  "n": 5,
+  "obstaclesCases": [
+   9
+  ],
+  "piecesMobiles": [
+   14,
+   19
+  ],
+  "cibles": [
+   10,
+   23
+  ],
+  "bourgeons": [
+   10,
+   23
+  ],
+  "xy": {
+   "obstaclesCases": [
+    [
+     4,
+     1
+    ]
+   ],
+   "piecesMobiles": [
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "cibles": [
+    [
+     0,
+     2
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "bourgeons": [
+    [
+     0,
+     2
+    ],
+    [
+     3,
+     4
+    ]
+   ]
+  },
+  "reference": 4,
+  "solution": "GHDB",
+  "solutionsMinimales": 1,
+  "sansLaRegle": -1,
+  "etatsExplores": 19,
+  "evenementsParSouffle": [
+   {
+    "welds": 0,
+    "absorbed": 0,
+    "frozen": 0,
+    "drift": 0,
+    "bloom": 1
+   },
+   {
+    "welds": 0,
+    "absorbed": 0,
+    "frozen": 0,
+    "drift": 0,
+    "bloom": 0
+   },
+   {
+    "welds": 0,
+    "absorbed": 0,
+    "frozen": 0,
+    "drift": 0,
+    "bloom": 0
+   },
+   {
+    "welds": 0,
+    "absorbed": 0,
+    "frozen": 0,
+    "drift": 0,
+    "bloom": 1
+   }
+  ],
+  "but": {
+   "fr": "Faire fleurir tous les bourgeons (pas forcément en même temps).",
+   "en": "Make every bud bloom (not necessarily at the same time)."
+  }
+ }
+}
