@@ -2,7 +2,7 @@
 
 Source de vérité pour le site (page Nuvelo FR/EN, carte de l'accueil, Aide, Confidentialité, Conditions, démos).
 Établi le 15/12/2026 d'après le code et les documents du jeu (dépôt de travail `nuee`, build figé dont le fichier de
-publication a pour md5 `cbf9df43…`, celui livré à Fred ce jour). Chaque fait porte sa source entre crochets.
+publication a pour md5 `dcf74462…`, build de production `c075e3a0…`, livrés à Fred le 15/12 après le lot de midi). Chaque fait porte sa source entre crochets.
 « À confirmer » = non établi par le code ou par une décision écrite de Fred. Ce qui change par rapport à l'ancienne
 page est listé dans `CHANGEMENTS.md`.
 
@@ -157,8 +157,8 @@ Mots bannis des textes : chemin, halte, Souple, Serré, Vaï, souder/soudure, pa
 
 Provisoire ou à confirmer :
 - Relecture anglaise par un natif : jamais faite. [DECISIONS_EN_VIGUEUR § 2]
-- Noms de récompenses « Double / Triple jonction » et trois noms de gestes de l'entraînement en « jonction » :
-  à aligner sur « se rejoindre » (accord de Fred le 15/12 à 11 h 53, pas encore appliqué au build figé).
+- Gestes de l'entraînement : « jonction » remplacé par « se rejoindre » (15/12) ; « Rejoindre trop tôt » à valider.
+  Les récompenses « Double / Triple jonction » gardent leur nom.
 - Huit noms de mondes trop longs pour certaines largeurs (formes courtes non tranchées). [DECISIONS_NUIT_1412]
 
 ## 5. Gratuit et Nuvelo Plus (exact, d'après js/acces.js et js/essais.js)
@@ -333,7 +333,7 @@ Version gratuite allégée (15/12, `outils/demos_ciels.js`) : la démo n'embarqu
   juste) : 2 039 en Fluide, 3 510 en Cristal.
 - Entraînements, carnet, Bilan, illustrations, conte, noms et motifs des ciels : complets ; le conte et les noms ne
   gardent que la langue de la démo.
-Poids : 1 384 925 octets (fr) et 1 380 616 octets (en), contre 1 764 892 avant (−22 %).
+Poids : 1 387 240 octets (fr) et 1 382 931 octets (en), contre 1 764 892 avant (−22 %).
 
 Contrôles (`outils/test_demos.js`, Chrome, démo dans un cadre comme sur le site ; `outils/safari_demos.js`) :
 0 erreur, 0 requête réseau ; les 404 ciels ouverts au gratuit sont complets (solution rejouée par le moteur) ; les 98
