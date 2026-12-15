@@ -299,7 +299,7 @@ Les 40 mondes (FR / EN), pour la page si besoin [textes.js `at`] :
   voyage_de_maji_lecteur (chapitre 1, illustration) et voyage_de_maji_jardin (dernier chapitre) ; nuvelo_plus.
 - `visuels/logo/` : nuvelo_logo (Maji + « nuvelo », comme l'en-tête de l'accueil), nuvelo_logotype (le mot seul, clair
   et sombre), nuvelo_icone (icône de l'app, arrondie, sombre, carrée pour les boutiques) : SVG + PNG 512 et 1024.
-  Note : l'icône de l'app est encore le nuage de l'avant-refonte (sans Maji) : à confirmer si elle doit changer.
+  Icône de l'app : le nuage, sans Maji (décision de Fred, 15/12).
 - `visuels/maji/` : maji (illustration), maji_vignette (trait du logo), maji_repere_plateau ; `expressions/` (7),
   `etats/` (brume, flocon, glace, lumière), `accessoires/` (40, un par monde : maji_royaumeR_mondeM) en SVG + WebP 512
   transparents ; maji_accessoires_planche.webp (les 40).
