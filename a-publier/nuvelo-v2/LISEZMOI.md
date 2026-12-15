@@ -308,17 +308,39 @@ Les 40 mondes (FR / EN), pour la page si besoin [textes.js `at`] :
 - `visuels/partage/` : nuvelo_partage_fr_1200x630.jpg, nuvelo_partage_en_1200x630.jpg (+ versions ×2).
 - Poids : captures, Maji et royaumes en WebP, image de partage en JPEG, logo et icône en PNG (exigé par les
   boutiques) ; `outils/alleger.py` refait la conversion après les scripts de génération (13 Mo au lieu d'environ 93 Mo).
-- `demos/` : nuvelo-demo-fr.html, nuvelo-demo-en.html (≈ 1,7 Mo chacune, un seul fichier, hors ligne).
+- `demos/` : nuvelo-demo-fr.html, nuvelo-demo-en.html (≈ 1,38 Mo chacune, un seul fichier, hors ligne ; seuls les
+  ciels utiles au joueur gratuit y sont, voir § 11).
 - `mini_ciels/mini_ciels.json` : 5 ciels 5 × 5 prouvés, un par royaume ; `sons/sons.json` : les sons du jeu.
 - `outils/` : les scripts qui ont tout produit (rejouables).
 
 ## 11. Les démos (variante décrite)
 Fabriquées par `outils/fabrique_demos.js` à partir du build de PRODUCTION du jeu (`node build.js prod`, fait dans une
-copie du dépôt : ni « Tout débloquer », ni achat simulé). Quatre remplacements, chacun vérifié présent une seule fois :
+copie du dépôt : ni « Tout débloquer », ni achat simulé). Remplacements, chacun vérifié présent une seule fois :
 langue fixée (fr / en) ; bouton « Débloquer » = `parent.postMessage({maewou:'buy',app:'nuvelo'},'*')` ; « Restaurer
-mes achats » masqué ; prix masqué. Testées dans un cadre : 0 erreur, 0 requête réseau, le message d'achat arrive à la
-page parente, règles d'accès identiques à la version gratuite. La progression est gardée dans le localStorage du site
-(mêmes clés que le jeu). Non testé sur iPhone (Chrome seulement).
+mes achats » masqué ; prix masqué. La progression est gardée dans le localStorage du site (mêmes clés que le jeu).
+
+Version gratuite allégée (15/12, `outils/demos_ciels.js`) : la démo n'embarque plus les 8 000 ciels du jeu.
+- Complets (plateau et solution) : les 202 ciels gratuits de chaque mode (Brumes Chaudes : le monde Matin et la
+  marche 1 des sept autres mondes, soit 170 ; ailleurs, le ciel d'essai de chaque monde, soit 8 par royaume).
+- Plateau sans solution : les 9 autres ciels de chaque marche d'essai (leurs aperçus à cadenas se voient sur la page
+  de la marche) : 72 par royaume et par mode (70 en Fluide au Jardin des Rosées, deux étant ciels du jour).
+- Ciels du jour hors des Brumes Chaudes (des ciels Fluide des marches 2 à 10) : tous ceux que le jeu peut tirer du
+  1er décembre 2026 au 31 décembre 2027, quel que soit le niveau du joueur (1 473 ciels, calculés avec la vraie
+  fonction du jeu). Les 366 ciels du jour des Brumes Chaudes restent tous. Hors de cette fenêtre, un jour qui
+  tomberait sur un ciel absent prend le ciel du jour des Brumes Chaudes : **refabriquer les démos avant fin 2027**
+  (`node outils/fabrique_demos.js <prod.min.html> demos [début fin]`).
+- Tous les autres ciels ne gardent que leur référence (la fourchette « n à m souffles » des listes de marches reste
+  juste) : 2 039 en Fluide, 3 510 en Cristal.
+- Entraînements, carnet, Bilan, illustrations, conte, noms et motifs des ciels : complets ; le conte et les noms ne
+  gardent que la langue de la démo.
+Poids : 1 384 925 octets (fr) et 1 380 616 octets (en), contre 1 764 892 avant (−22 %).
+
+Contrôles (`outils/test_demos.js`, Chrome, démo dans un cadre comme sur le site ; `outils/safari_demos.js`) :
+0 erreur, 0 requête réseau ; les 404 ciels ouverts au gratuit sont complets (solution rejouée par le moteur) ; les 98
+marches ouvertes montrent tous leurs aperçus ; un ciel gratuit de chaque royaume s'ouvre en Fluide et en Cristal ; deux
+ciels résolus ; un ciel payant touché ouvre Nuvelo Plus et le message d'achat arrive à la page parente ; ciel du jour
+identique au build d'essai (3 dates × 3 niveaux) ; entraînement et conte ouverts ; aucun mot de l'autre langue ;
+syntaxe Safari 15.4. Non testé sur iPhone (Chrome seulement).
 
 ## 12. Mini-ciels de la page (`mini_ciels/mini_ciels.json`)
 Un ciel 5 × 5 par royaume, trouvé et prouvé avec les vrais moteurs (parcours de toutes les positions) ; référence =
