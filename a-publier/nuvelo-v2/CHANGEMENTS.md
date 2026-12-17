@@ -70,3 +70,8 @@ Nouvelle version = « Le Cycle des Mille Gouttes » (refonte des 13-15/12). Dét
 Nuvelo, Nuvelo Plus, 4,99 €, ciel, marche, souffle, référence, réserve, ciel du jour, entraînement, missions du jour,
 « Le sais-tu ? », volutes, souffles économisés, pics ; « D'un souffle, tout le ciel s'en va » ; sans publicité, sans
 traceur, sans compte, hors ligne ; Lora + Inter ; mûre #5D4266 ; encre du logotype #2F4B68.
+
+## Pages de confidentialité (17/12/2026)
+`site/privacy/index.html` et `site/fr/privacy/index.html` remplacent `privacy/index.html` et `fr/privacy/index.html` de `main` :
+ajout de « Sauvegarde en ligne facultative » (iCloud, désactivée par défaut) dans la rubrique Nuvelo, date de mise à jour
+au 17/12/2026, et correction de « Nuvelo, Nuvelo, Carrelo… » dans les descriptions de la page anglaise.
